@@ -1,0 +1,243 @@
+---
+import { Picture } from 'astro:assets';
+import Container from '@shared/components/ui/Container.astro';
+import Button from '@shared/components/ui/Button.astro';
+import { siteConfig } from '@shared/config/site';
+import { buildWhatsAppUrl } from '@shared/utils/whatsapp';
+import pino from '@assets/images/navidad-pino.webp';
+
+const whatsappUrl = buildWhatsAppUrl(siteConfig.contact.whatsapp, 'un pino navideño de medio metro');
+
+const VIEW_W = 347;
+const VIEW_H = 545;
+const CENTER = 160;
+const halfWidth = (y: number): number => {
+  const pts: [number, number][] = [[0, 4], [55, 55], [125, 112], [225, 148], [325, 160], [425, 156], [515, 142], [545, 120]];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [y0, h0] = pts[i];
+    const [y1, h1] = pts[i + 1];
+    if (y >= y0 && y <= y1) return h0 + ((h1 - h0) * (y - y0)) / (y1 - y0);
+  }
+  return 0;
+};
+
+const bulbColors = ['var(--color-logo-sun)', 'var(--color-accent)', 'var(--color-primary-soft)', 'var(--color-accent-soft)'];
+const rows = [95, 150, 205, 265, 325, 385, 445, 500];
+const garlands = rows.map((y, row) => {
+  const reach = halfWidth(y) * 0.78;
+  const left = CENTER - reach;
+  const right = CENTER + reach;
+  const sag = 16 + row * 1.2;
+  const path = `M ${left.toFixed(1)} ${y} Q ${CENTER} ${y + sag * 2} ${right.toFixed(1)} ${y}`;
+  const count = Math.max(3, Math.round(reach / 17));
+  const bulbs = Array.from({ length: count }, (_, i) => {
+    const t = (i + 0.5) / count;
+    const x = left + (right - left) * t;
+    const by = y + 2 * sag * t * (1 - t);
+    return { x: x.toFixed(1), y: by.toFixed(1), color: bulbColors[(i + row) % bulbColors.length] };
+  });
+  return { path, bulbs };
+});
+---
+
+<section id="navidad" class="christmas" data-christmas>
+  <div class="christmas__snow" data-snow aria-hidden="true"></div>
+
+  <Container class="christmas__grid">
+    <div class="christmas__text">
+      <p class="christmas__eyebrow" data-reveal>Navidad en Campoverde</p>
+      <h2 class="christmas__title" data-reveal>Un pino pequeño, una Navidad grande.</h2>
+      <p class="christmas__body" data-reveal>Pinos de medio metro, listos para tus luces.</p>
+      <div class="christmas__cta" data-reveal>
+        <Button href={whatsappUrl} variant="light" external>Reservar el mío ↗</Button>
+      </div>
+    </div>
+
+    <div class="christmas__scene" data-reveal>
+      <div class="christmas__glow"></div>
+
+      <div class="christmas__tree">
+        <Picture
+          src={pino}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[320, 480, pino.width]}
+          sizes="(max-width: 900px) 60vw, 300px"
+          quality={82}
+          alt="Pino de medio metro con luces navideñas en una maceta de barro sobre una mesa de madera"
+        />
+        <svg class="christmas__lights" viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} aria-hidden="true">
+          {garlands.map((garland) => (
+            <>
+              <path d={garland.path} class="christmas__wire" />
+              {garland.bulbs.map((bulb) => (
+                <g data-light>
+                  <circle cx={bulb.x} cy={bulb.y} r="11" fill={bulb.color} opacity="0.4" />
+                  <circle cx={bulb.x} cy={bulb.y} r="4.6" fill={bulb.color} />
+                </g>
+              ))}
+            </>
+          ))}
+        </svg>
+      </div>
+
+      <div class="christmas__pot">
+        <span class="christmas__rim"></span>
+      </div>
+      <div class="christmas__board"></div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { initChristmasAnimations } from '../christmas.animations';
+
+  const root = document.querySelector<HTMLElement>('[data-christmas]');
+  if (root) initChristmasAnimations(root);
+</script>
+
+<style>
+  .christmas {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-section);
+    background: var(--color-overlay);
+    color: var(--color-text-inverse);
+  }
+  :global(.christmas__grid) {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .christmas__snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  :global(.christmas__flake) {
+    position: absolute;
+    top: 0;
+    border-radius: 50%;
+    background: var(--color-text-inverse);
+    filter: blur(0.4px);
+  }
+  .christmas__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    color: var(--color-logo-sun);
+    margin: 0 0 1.5rem;
+  }
+  .christmas__title {
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    margin: 0 0 1.5rem;
+  }
+  .christmas__body {
+    font-size: 1.15rem;
+    max-width: 28rem;
+    margin: 0 0 2.25rem;
+    opacity: 0.8;
+  }
+  .christmas__scene {
+    position: relative;
+    width: min(100%, 26rem);
+    aspect-ratio: 5 / 6;
+    justify-self: center;
+  }
+  .christmas__glow {
+    position: absolute;
+    inset: 4% -10% 10%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-logo-sun) 28%, transparent),
+      transparent
+    );
+  }
+  .christmas__tree {
+    position: absolute;
+    left: 50%;
+    bottom: 18.5%;
+    width: 62%;
+    transform: translateX(-50%);
+  }
+  .christmas__tree :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .christmas__lights {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .christmas__wire {
+    fill: none;
+    stroke: var(--color-primary-strong);
+    stroke-width: 1.2;
+    opacity: 0.7;
+  }
+  .christmas__pot {
+    position: absolute;
+    left: 50%;
+    bottom: 11%;
+    width: 36%;
+    height: 19%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      90deg,
+      var(--color-accent-hover),
+      var(--color-accent) 45%,
+      var(--color-accent-hover)
+    );
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+    border-radius: 0 0 0.6rem 0.6rem;
+  }
+  .christmas__rim {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 28%;
+    background: linear-gradient(
+      90deg,
+      var(--color-accent-hover),
+      color-mix(in srgb, var(--color-accent) 80%, var(--color-accent-soft)) 45%,
+      var(--color-accent-hover)
+    );
+    box-shadow: 0 2px 0 color-mix(in srgb, var(--color-overlay) 30%, transparent);
+  }
+  .christmas__board {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14%;
+    border-radius: 0.35rem;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 38px,
+        color-mix(in srgb, var(--color-overlay) 35%, transparent) 38px 40px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--color-accent-soft) 8%, transparent) 0 3px,
+        transparent 3px 7px
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-accent) 55%, var(--color-overlay)),
+        color-mix(in srgb, var(--color-accent-hover) 45%, var(--color-overlay))
+      );
+    box-shadow: 0 -1px 0 color-mix(in srgb, var(--color-accent-soft) 25%, transparent) inset;
+  }
+  @media (max-width: 900px) {
+    :global(.christmas__grid) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

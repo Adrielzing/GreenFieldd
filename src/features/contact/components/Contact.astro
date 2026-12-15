@@ -2,7 +2,7 @@
 import Container from '@shared/components/ui/Container.astro';
 import { siteConfig } from '@shared/config/site';
 import { contactTopics } from '../data/topics';
-import { buildWhatsAppUrl } from '../whatsapp';
+import { buildWhatsAppUrl } from '@shared/utils/whatsapp';
 
 const { whatsapp, email, phone } = siteConfig.contact;
 ---
@@ -42,7 +42,7 @@ const { whatsapp, email, phone } = siteConfig.contact;
 </section>
 
 <script>
-  import { buildWhatsAppUrl } from '../whatsapp';
+  import { buildWhatsAppUrl } from '@shared/utils/whatsapp';
 
   const root = document.querySelector<HTMLElement>('[data-contact]');
   const link = root?.querySelector<HTMLAnchorElement>('[data-whatsapp-link]');
