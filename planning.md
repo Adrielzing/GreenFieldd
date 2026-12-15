@@ -12,7 +12,7 @@ Copiar **exactamente igual** en la web, Google, Bing, Apple Maps, redes y direct
 |---|---|
 | Nombre | Vivero Campoverde |
 | Dirección | Mz. 1 Villa 1, Coop. Quisquis, Guayaquil 090507, Ecuador |
-| WhatsApp / teléfono | +593 98 861 6634 |
+| WhatsApp / teléfono | +593 98 400 7967 |
 | Email | ga99buggi@gmail.com |
 | Web | https://viverocampoverde.netlify.app |
 | Horario | Lunes a viernes 08:00–16:30 · Sábados 08:00–14:00 · Domingos cerrado |
@@ -119,7 +119,7 @@ Todos los datos salen de `src/shared/config/site.ts`: al cambiar un dato ahí se
 - **5 ★ con texto:** "Gracias, [nombre]. Nos alegra que las plantas para su casa en [zona] le hayan gustado. ¡Lo esperamos pronto en Vivero Campoverde!"
 - **5 ★ sin texto:** "Gracias por su visita y por confiar en Vivero Campoverde. ¡Lo esperamos pronto!"
 - **Arreglo de jardín:** "Gracias, [nombre]. Fue un gusto arreglar su jardín en [zona]. Para el mantenimiento, escríbanos por WhatsApp cuando lo necesite."
-- **Negativa:** "Lamentamos su experiencia, [nombre]. Queremos solucionarlo: escríbanos al WhatsApp 098 861 6634 y lo atendemos directamente. Gracias por avisarnos."
+- **Negativa:** "Lamentamos su experiencia, [nombre]. Queremos solucionarlo: escríbanos al WhatsApp 098 400 7967 y lo atendemos directamente. Gracias por avisarnos."
 
 ## Guía: verificar Google Business Profile
 
@@ -130,7 +130,7 @@ La ficha se llama hoy **"Vivero Campoverde Campoverde Sixto Ivan"**, categoría 
 ### 1. Prepara la cuenta
 
 1. Usa una cuenta de Google del negocio (por ejemplo `ga99buggi@gmail.com`), no una personal que pueda perderse.
-2. Ten a mano: el teléfono +593 98 861 6634, el horario, la descripción corta de arriba y algunas fotos.
+2. Ten a mano: el teléfono +593 98 400 7967, el horario, la descripción corta de arriba y algunas fotos.
 
 ### 2. Reclama la ficha
 
@@ -162,7 +162,7 @@ Google revisa en **hasta 5 días hábiles** (a veces menos). No cambies el nombr
 3. **Dirección y pin:** comprobar que el pin está exactamente en la entrada.
 4. **Zona de servicio:** Guayaquil, Samborondón, Vía a la Costa, Chongón.
 5. **Horario:** lunes a viernes 08:00–16:30, sábados 08:00–14:00, domingos cerrado. Añadir **horarios especiales** en feriados.
-6. **Teléfono:** +593 98 861 6634 y activar el **chat / WhatsApp** si lo ofrece.
+6. **Teléfono:** +593 98 400 7967 y activar el **chat / WhatsApp** si lo ofrece.
 7. **Web:** el dominio cuando lo tengamos.
 8. **Descripción:** la descripción corta de arriba.
 9. **Servicios:** cada uno de la lista de arriba, con una frase.

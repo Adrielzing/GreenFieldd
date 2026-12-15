@@ -19,8 +19,8 @@ export const siteConfig = {
   contact: {
     email: 'ga99buggi@gmail.com',
     phone: '' as string,
-    whatsapp: '593988616634',
-    whatsappDisplay: '+593 98 861 6634',
+    whatsapp: '593984007967',
+    whatsappDisplay: '+593 98 400 7967',
   },
   yearsInBusiness: 30,
   areaServed: ['Guayaquil', 'Samborondón', 'Vía a la Costa', 'Chongón'],
