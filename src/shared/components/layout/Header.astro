@@ -2,39 +2,71 @@
 import Container from '@shared/components/ui/Container.astro';
 import Logo from '@shared/components/brand/Logo.astro';
 import { siteConfig } from '@shared/config/site';
+
+const isFestive = (href: string): boolean => href === '#navidad';
 ---
 
 <header class="header">
-  <Container class="header__inner">
-    <a href="#inicio" class="header__logo">
-      <Logo variant="mono" label={siteConfig.name} />
-    </a>
-    <nav aria-label="Principal">
+  <div class="header__layer">
+    <Container class="header__inner">
+      <a href="#inicio" class="header__logo">
+        <Logo variant="mono" label={siteConfig.name} />
+      </a>
+      <nav aria-label="Principal">
+        <ul class="header__nav">
+          {siteConfig.nav.map((item) => (
+            <li>
+              <a href={item.href} class:list={[isFestive(item.href) && 'header__festive']}>
+                {item.label}
+                {isFestive(item.href) && <span class="header__slot"></span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </Container>
+  </div>
+
+  <div class="header__overlay" aria-hidden="true">
+    <Container class="header__inner">
+      <span class="header__logo"></span>
       <ul class="header__nav">
         {siteConfig.nav.map((item) => (
           <li>
-            {item.href === '#navidad' ? (
-              <a href={item.href} class="header__festive">
-                <span class="header__spark" aria-hidden="true">✦</span>
-                {item.label}
-              </a>
-            ) : (
-              <a href={item.href}>{item.label}</a>
-            )}
+            <span class="header__ghost">
+              {item.label}
+              {isFestive(item.href) && (
+                <svg class="header__tree" viewBox="0 0 24 28">
+                  <path class="header__foliage" d="M12 3 L18 11 H15 L20 18 H15.5 L21 24 H3 L8.5 18 H4 L9 11 H6 Z" />
+                  <rect class="header__trunk" x="10.5" y="24" width="3" height="3" />
+                  <circle class="header__bulb header__bulb--a" cx="10" cy="12.5" r="1" />
+                  <circle class="header__bulb header__bulb--b" cx="14.5" cy="17.5" r="1" />
+                  <circle class="header__bulb header__bulb--c" cx="8" cy="21.5" r="1" />
+                  <circle class="header__bulb header__bulb--a" cx="16.5" cy="21.5" r="1" />
+                  <path class="header__star" d="M12 0.2 L12.9 2.2 L15 2.4 L13.4 3.8 L13.9 5.8 L12 4.7 L10.1 5.8 L10.6 3.8 L9 2.4 L11.1 2.2 Z" />
+                </svg>
+              )}
+            </span>
           </li>
         ))}
       </ul>
-    </nav>
-  </Container>
+    </Container>
+  </div>
 </header>
 
 <style>
-  .header {
+  .header__layer {
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
     color: var(--white);
     mix-blend-mode: difference;
+  }
+  .header__overlay {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 51;
+    pointer-events: none;
   }
   :global(.header__inner) {
     display: flex;
@@ -62,45 +94,76 @@ import { siteConfig } from '@shared/config/site';
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .header__festive {
-    position: relative;
+  .header__festive,
+  .header__ghost {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.3rem 0.85rem;
-    border: 1px solid currentColor;
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    animation: festive-pulse 2.4s ease-out infinite;
   }
-  .header__spark {
+  .header__slot {
     display: inline-block;
-    font-size: 0.8rem;
-    animation: festive-twinkle 1.6s ease-in-out infinite;
+    width: 1.1rem;
+    height: 1.1rem;
   }
-  @keyframes festive-pulse {
-    0% {
-      box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
-    }
-    70%,
-    100% {
-      box-shadow: 0 0 0 0.7rem transparent;
-    }
+  .header__ghost {
+    visibility: hidden;
   }
-  @keyframes festive-twinkle {
+  .header__tree {
+    visibility: visible;
+    width: 1.1rem;
+    height: 1.1rem;
+    overflow: visible;
+    transform-origin: 50% 100%;
+    animation: tree-sway 2.8s ease-in-out infinite;
+  }
+  .header__foliage {
+    fill: var(--color-primary);
+    stroke: var(--color-primary-soft);
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+  }
+  .header__trunk {
+    fill: var(--color-accent-hover);
+  }
+  .header__star {
+    fill: var(--color-logo-sun);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tree-twinkle 1.4s ease-in-out infinite;
+  }
+  .header__bulb {
+    fill: var(--color-logo-sun);
+    animation: tree-twinkle 1.4s ease-in-out infinite;
+  }
+  .header__bulb--b {
+    fill: var(--color-accent-soft);
+    animation-delay: 0.35s;
+  }
+  .header__bulb--c {
+    animation-delay: 0.7s;
+  }
+  @keyframes tree-sway {
     0%,
     100% {
-      transform: scale(0.8) rotate(0deg);
-      opacity: 0.6;
+      transform: rotate(-4deg) scale(1);
     }
     50% {
-      transform: scale(1.3) rotate(90deg);
+      transform: rotate(4deg) scale(1.12);
+    }
+  }
+  @keyframes tree-twinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
       opacity: 1;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .header__festive,
-    .header__spark {
+    .header__tree,
+    .header__star,
+    .header__bulb {
       animation: none;
     }
   }
