@@ -12,6 +12,7 @@ export const siteConfig = {
     { label: 'Inicio', href: '#inicio' },
     { label: 'Servicios', href: '#servicios' },
     { label: 'Tienda', href: '#tienda' },
+    { label: 'Navidad', href: '#navidad' },
     { label: 'Nosotros', href: '#nosotros' },
     { label: 'Visítanos', href: '#ubicacion' },
     { label: 'Contacto', href: '#contacto' },

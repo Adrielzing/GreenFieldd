@@ -12,7 +12,16 @@ import { siteConfig } from '@shared/config/site';
     <nav aria-label="Principal">
       <ul class="header__nav">
         {siteConfig.nav.map((item) => (
-          <li><a href={item.href}>{item.label}</a></li>
+          <li>
+            {item.href === '#navidad' ? (
+              <a href={item.href} class="header__festive">
+                <span class="header__spark" aria-hidden="true">✦</span>
+                {item.label}
+              </a>
+            ) : (
+              <a href={item.href}>{item.label}</a>
+            )}
+          </li>
         ))}
       </ul>
     </nav>
@@ -52,6 +61,48 @@ import { siteConfig } from '@shared/config/site';
   .header__nav a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+  .header__festive {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    animation: festive-pulse 2.4s ease-out infinite;
+  }
+  .header__spark {
+    display: inline-block;
+    font-size: 0.8rem;
+    animation: festive-twinkle 1.6s ease-in-out infinite;
+  }
+  @keyframes festive-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 0.7rem transparent;
+    }
+  }
+  @keyframes festive-twinkle {
+    0%,
+    100% {
+      transform: scale(0.8) rotate(0deg);
+      opacity: 0.6;
+    }
+    50% {
+      transform: scale(1.3) rotate(90deg);
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .header__festive,
+    .header__spark {
+      animation: none;
+    }
   }
   @media (max-width: 640px) {
     .header__nav {
