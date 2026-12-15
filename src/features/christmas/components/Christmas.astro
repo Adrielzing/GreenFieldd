@@ -40,29 +40,6 @@ const wallLights = buildSwags(
   34,
 );
 
-const groupLights = buildSwags(
-  [
-    { y: 130, left: 60, right: 340, sag: 10 },
-    { y: 215, left: 35, right: 640, sag: 18 },
-    { y: 315, left: 35, right: 650, sag: 20 },
-    { y: 415, left: 45, right: 690, sag: 20 },
-    { y: 505, left: 190, right: 680, sag: 16 },
-    { y: 585, left: 440, right: 600, sag: 10 },
-  ],
-  36,
-);
-
-const pineLights = buildSwags(
-  [
-    { y: 110, left: 120, right: 205, sag: 8 },
-    { y: 180, left: 85, right: 245, sag: 12 },
-    { y: 255, left: 60, right: 270, sag: 14 },
-    { y: 335, left: 45, right: 290, sag: 16 },
-    { y: 415, left: 38, right: 300, sag: 16 },
-    { y: 495, left: 45, right: 295, sag: 14 },
-  ],
-  34,
-);
 ---
 
 <section id="navidad" class="christmas" data-christmas>
@@ -92,69 +69,32 @@ const pineLights = buildSwags(
       </div>
     </div>
 
-    <div class="christmas__scene" data-reveal>
-      <div class="christmas__glow" aria-hidden="true"></div>
-      <div class="christmas__rug" aria-hidden="true"></div>
-
-      <div class="christmas__group">
-        <div class="christmas__plant">
-          <Picture
-            src={pinos}
-            formats={['avif']}
-            fallbackFormat="webp"
-            widths={[480, 720, pinos.width]}
-            sizes="(max-width: 900px) 70vw, 420px"
-            quality={82}
-            alt="Tres pinos de medio metro en un macetero de madera con luces navideñas"
-          />
-          <svg class="christmas__lights" viewBox="0 0 707 664" aria-hidden="true">
-            {groupLights.map((swag) => (
-              <>
-                <path d={swag.path} class="christmas__wire" />
-                {swag.bulbs.map((bulb) => (
-                  <g data-light>
-                    <circle cx={bulb.x} cy={bulb.y} r="13" fill={bulb.color} opacity="0.38" />
-                    <circle cx={bulb.x} cy={bulb.y} r="5" fill={bulb.color} />
-                  </g>
-                ))}
-              </>
-            ))}
-          </svg>
-        </div>
-        <div class="christmas__planter"></div>
-      </div>
-
-      <div class="christmas__single">
-        <div class="christmas__plant">
-          <Picture
-            src={pino}
-            formats={['avif']}
-            fallbackFormat="webp"
-            widths={[320, 480, pino.width]}
-            sizes="(max-width: 900px) 40vw, 220px"
-            quality={82}
-            alt="Pino de medio metro con luces navideñas en una maceta de barro"
-          />
-          <svg class="christmas__lights" viewBox="0 0 347 545" aria-hidden="true">
-            {pineLights.map((swag) => (
-              <>
-                <path d={swag.path} class="christmas__wire" />
-                {swag.bulbs.map((bulb) => (
-                  <g data-light>
-                    <circle cx={bulb.x} cy={bulb.y} r="11" fill={bulb.color} opacity="0.38" />
-                    <circle cx={bulb.x} cy={bulb.y} r="4.4" fill={bulb.color} />
-                  </g>
-                ))}
-              </>
-            ))}
-          </svg>
-        </div>
-        <div class="christmas__pot"><span class="christmas__rim"></span></div>
-      </div>
+    <div class="christmas__photos">
+      <figure class="christmas__photo christmas__photo--single" data-reveal>
+        <Picture
+          src={pino}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[360, 560, pino.width]}
+          sizes="(max-width: 900px) 40vw, 260px"
+          quality={80}
+          alt="Pino de medio metro decorado con lazo rojo, esferas y luces en una maceta de barro"
+        />
+      </figure>
+      <figure class="christmas__photo christmas__photo--group" data-reveal>
+        <Picture
+          src={pinos}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[480, 720, pinos.width]}
+          sizes="(max-width: 900px) 55vw, 400px"
+          quality={80}
+          alt="Tres pinos de medio metro decorados con lazos rojos, esferas y luces en macetas de barro"
+        />
+      </figure>
     </div>
   </Container>
 
-  <div class="christmas__floor" aria-hidden="true"></div>
 </section>
 
 <script>
@@ -166,19 +106,13 @@ const pineLights = buildSwags(
 
 <style>
   .christmas {
-    --floor: clamp(5rem, 9vw, 8rem);
-    --wood: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-accent) 55%, var(--color-overlay)),
-      color-mix(in srgb, var(--color-accent-hover) 45%, var(--color-overlay))
-    );
     position: relative;
     overflow: hidden;
     padding-top: calc(var(--space-section) + 2rem);
-    padding-bottom: calc(var(--floor) + 2.5rem);
+    padding-bottom: var(--space-section);
     background:
       radial-gradient(
-        ellipse 60% 70% at 72% 55%,
+        ellipse 55% 70% at 72% 55%,
         color-mix(in srgb, var(--color-logo-sun) 14%, transparent),
         transparent
       ),
@@ -204,13 +138,9 @@ const pineLights = buildSwags(
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: 0.8fr 1.2fr;
     gap: clamp(2rem, 5vw, 5rem);
-    align-items: end;
-  }
-  .christmas__text {
-    align-self: center;
-    padding-bottom: 3rem;
+    align-items: center;
   }
   .christmas__snow {
     position: absolute;
@@ -242,130 +172,37 @@ const pineLights = buildSwags(
     margin: 0 0 2.25rem;
     opacity: 0.8;
   }
-  .christmas__floor {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: var(--floor);
-    z-index: 0;
-    border-top: 0.45rem solid color-mix(in srgb, var(--color-accent-soft) 22%, var(--color-overlay));
-    background:
-      repeating-linear-gradient(
-        90deg,
-        transparent 0 120px,
-        color-mix(in srgb, var(--color-overlay) 45%, transparent) 120px 122px
-      ),
-      var(--wood);
-    box-shadow: 0 -18px 30px color-mix(in srgb, var(--color-overlay) 55%, transparent);
+  .christmas__photos {
+    display: grid;
+    grid-template-columns: 0.75fr 1fr;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: end;
   }
-  .christmas__scene {
-    position: relative;
-    width: min(100%, 38rem);
-    aspect-ratio: 6 / 5;
-    justify-self: center;
-    margin-bottom: calc(var(--floor) * -0.55);
-    z-index: 2;
+  .christmas__photo {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: 0 1.5rem 3rem color-mix(in srgb, var(--color-overlay) 55%, transparent);
   }
-  .christmas__glow {
-    position: absolute;
-    inset: 10% -5% 0;
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, var(--color-logo-sun) 22%, transparent),
-      transparent
-    );
+  .christmas__photo--single {
+    margin-bottom: 2.5rem;
   }
-  .christmas__rug {
-    position: absolute;
-    left: 2%;
-    right: 2%;
-    bottom: -5%;
-    height: 17%;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--color-primary-strong) 70%, var(--color-accent-soft));
-    opacity: 0.55;
-    filter: blur(2px);
-  }
-  .christmas__plant {
-    position: relative;
-  }
-  .christmas__plant :global(img) {
+  .christmas__photo :global(img) {
     display: block;
     width: 100%;
     height: auto;
-  }
-  .christmas__lights {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  .christmas__lights .christmas__wire {
-    stroke: var(--color-primary-strong);
-    opacity: 0.7;
-  }
-  .christmas__group {
-    position: absolute;
-    left: 0;
-    bottom: 5%;
-    width: 60%;
-  }
-  .christmas__group .christmas__plant {
-    margin-bottom: -4%;
-  }
-  .christmas__planter {
-    position: relative;
-    width: 100%;
-    height: 3.6rem;
-    border-radius: 0.3rem;
-    background:
-      repeating-linear-gradient(
-        90deg,
-        transparent 0 46px,
-        color-mix(in srgb, var(--color-overlay) 35%, transparent) 46px 48px
-      ),
-      var(--wood);
-    box-shadow:
-      0 0.9rem 1.2rem color-mix(in srgb, var(--color-overlay) 60%, transparent),
-      inset 0 3px 0 color-mix(in srgb, var(--color-accent-soft) 22%, transparent);
-  }
-  .christmas__single {
-    position: absolute;
-    right: 2%;
-    bottom: 5%;
-    width: 30%;
-  }
-  .christmas__single .christmas__plant {
-    margin-bottom: -6%;
-  }
-  .christmas__pot {
-    position: relative;
-    width: 56%;
-    height: 4.2rem;
-    margin-inline: auto;
-    background: linear-gradient(
-      90deg,
-      var(--color-accent-hover),
-      var(--color-accent) 45%,
-      var(--color-accent-hover)
-    );
-    clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
-  }
-  .christmas__rim {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 28%;
-    background: linear-gradient(
-      90deg,
-      var(--color-accent-hover),
-      color-mix(in srgb, var(--color-accent) 80%, var(--color-accent-soft)) 45%,
-      var(--color-accent-hover)
-    );
   }
   @media (max-width: 900px) {
     :global(.christmas__grid) {
       grid-template-columns: 1fr;
     }
-  </style>
+  }
+  @media (max-width: 520px) {
+    .christmas__photos {
+      grid-template-columns: 1fr;
+    }
+    .christmas__photo--single {
+      margin-bottom: 0;
+    }
+  }
+</style>
