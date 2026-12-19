@@ -1,3 +1,5 @@
+const shopUrl: string = '';
+
 export const siteConfig = {
   name: 'Vivero Campoverde',
   alternateName: 'Vivero Campoverde Guayaquil',
@@ -11,7 +13,7 @@ export const siteConfig = {
   nav: [
     { label: 'Inicio', href: '#inicio' },
     { label: 'Servicios', href: '#servicios' },
-    { label: 'Tienda', href: '#tienda' },
+    ...(shopUrl ? [{ label: 'Tienda', href: '#tienda' }] : []),
     { label: 'Navidad', href: '#navidad' },
     { label: 'Nosotros', href: '#nosotros' },
     { label: 'Visítanos', href: '#ubicacion' },
@@ -37,6 +39,7 @@ export const siteConfig = {
     'Asesoría para elegir y cuidar plantas',
     'Pedidos de plantas para empresas',
     'Entrega a domicilio y fletes',
+    'Pinos navideños de medio metro (temporada de Navidad)',
   ],
   googleBusiness: {
     profileUrl: 'https://www.google.com/maps?cid=6593165375427635133',
@@ -47,7 +50,7 @@ export const siteConfig = {
   },
   sameAs: [] as string[],
   shop: {
-    url: 'https://tienda.example.com',
+    url: shopUrl,
   },
   location: {
     address: 'Mz. 1 Villa 1, Coop. Quisquis',

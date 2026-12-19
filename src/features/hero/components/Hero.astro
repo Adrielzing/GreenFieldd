@@ -5,8 +5,10 @@ import Button from '@shared/components/ui/Button.astro';
 import panorama from '@assets/images/campoverde-hero-panoramico.webp';
 import retrato from '@assets/images/campoverde-hero-movil.webp';
 
-const [portraitAvif, landscapeAvif] = await Promise.all([
-  getImage({ src: retrato, widths: [480, 768, retrato.width], format: 'avif', quality: 80 }),
+const portraitWidths = [480, 640, 768, retrato.width];
+const [portraitAvif, portraitWebp, landscapeAvif] = await Promise.all([
+  getImage({ src: retrato, widths: portraitWidths, format: 'avif', quality: 55 }),
+  getImage({ src: retrato, widths: portraitWidths, format: 'webp', quality: 65 }),
   getImage({ src: panorama, widths: [768, 1280, panorama.width], format: 'avif', quality: 80 }),
 ]);
 ---
@@ -15,7 +17,7 @@ const [portraitAvif, landscapeAvif] = await Promise.all([
   <div class="hero__media" data-hero-media>
     <picture>
       <source media="(orientation: portrait)" type="image/avif" srcset={portraitAvif.srcSet.attribute} sizes="100vw" />
-      <source media="(orientation: portrait)" type="image/webp" srcset={retrato.src} />
+      <source media="(orientation: portrait)" type="image/webp" srcset={portraitWebp.srcSet.attribute} sizes="100vw" />
       <source type="image/avif" srcset={landscapeAvif.srcSet.attribute} sizes="100vw" />
       <Image
         src={panorama}
@@ -33,12 +35,12 @@ const [portraitAvif, landscapeAvif] = await Promise.all([
 
   <Container class="hero__content">
     <div data-hero-content>
-      <p class="hero__eyebrow" data-hero-fade>Vivero Campoverde</p>
-      <h1 class="hero__title" data-hero-title>Plantas y jardines con trato cercano</h1>
-      <p class="hero__subtitle" data-hero-fade>
+      <p class="hero__eyebrow">Vivero Campoverde</p>
+      <h1 class="hero__title">Vivero en Guayaquil con trato cercano</h1>
+      <p class="hero__subtitle">
         Plantas sanas para tu hogar, tu jardín o tu empresa, y el cuidado de tus espacios verdes, con atención directa y a tu medida.
       </p>
-      <div class="hero__actions" data-hero-fade>
+      <div class="hero__actions">
         <Button href="#contacto">Contáctanos</Button>
         <Button href="#servicios" variant="light">Ver servicios</Button>
       </div>
@@ -105,5 +107,26 @@ const [portraitAvif, landscapeAvif] = await Promise.all([
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__media {
+      animation: hero-zoom 1.8s var(--ease-out) backwards;
+    }
+    .hero__eyebrow,
+    .hero__title,
+    .hero__subtitle,
+    .hero__actions {
+      animation: hero-rise 0.9s var(--ease-out) backwards;
+    }
+  }
+  @keyframes hero-zoom {
+    from {
+      scale: 1.15;
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      translate: 0 1.5rem;
+    }
   }
 </style>

@@ -31,6 +31,11 @@ export const faq: FaqItem[] = [
       'Vendemos plantas de interior para casas y oficinas, y plantas de exterior: ornamentales, frutales y arbustos. Te ayudamos a elegir según la luz y el espacio que tengas.',
   },
   {
+    question: '¿Venden pinos navideños?',
+    answer:
+      `Sí. En temporada de Navidad vendemos pinos de medio metro. Escríbenos por WhatsApp al ${contact.whatsappDisplay} para consultar disponibilidad y reservar el tuyo.`,
+  },
+  {
     question: '¿Hacen arreglo y limpieza de jardines?',
     answer:
       'Sí. Arreglamos, limpiamos y mantenemos jardines de casas y empresas en Guayaquil. Escríbenos por WhatsApp con fotos o una descripción del espacio y te damos una cotización.',

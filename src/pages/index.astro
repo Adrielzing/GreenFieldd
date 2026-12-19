@@ -9,12 +9,13 @@ import { About } from '@features/about';
 import { Location } from '@features/location';
 import { Faq } from '@features/faq';
 import { Contact } from '@features/contact';
+import { siteConfig } from '@shared/config/site';
 ---
 
 <BaseLayout>
   <Hero />
   <Services />
-  <Shop />
+  {siteConfig.shop.url && <Shop />}
   <Clients />
   <Christmas />
   <About />

@@ -33,16 +33,12 @@ a {
   color: inherit;
 }
 
-.js [data-reveal],
-.js [data-hero-title],
-.js [data-hero-fade] {
+.js [data-reveal] {
   visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal],
-  .js [data-hero-title],
-  .js [data-hero-fade] {
+  .js [data-reveal] {
     visibility: visible;
   }
 }

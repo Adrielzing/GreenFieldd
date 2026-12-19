@@ -14,6 +14,12 @@ export const services: Service[] = [
     description: 'Ornamentales, frutales y arbustos sanos, listos para tu jardín.',
   },
   {
+    id: 'arreglo-jardines',
+    icon: 'jardin',
+    title: 'Arreglo de jardines',
+    description: 'Arreglamos, limpiamos y mantenemos jardines de casas y empresas en Guayaquil.',
+  },
+  {
     id: 'asesoria',
     icon: 'asesoria',
     title: 'Asesoría',
